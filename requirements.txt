@@ -1,0 +1,13 @@
+numpy>=1.26,<2.0
+scipy>=1.11
+pandas>=2.1
+matplotlib>=3.8
+scikit-learn>=1.4
+scikit-image>=0.22
+opencv-contrib-python>=4.8,<4.12
+mediapipe>=0.10.14
+onnxruntime>=1.17
+insightface==0.7.3
+tqdm
+ipykernel
+gradio

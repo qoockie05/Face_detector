@@ -1,0 +1,22 @@
+# Wirtualne środowiska
+.venv/
+venv/
+ENV/
+
+# IDE
+.idea/
+.vscode/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+
+# Nagrania wideo i modele (zasady etyczne projektu - nie publikować wideo!)
+data/
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.onnx
