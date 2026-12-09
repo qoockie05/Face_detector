@@ -61,7 +61,7 @@ def save_frame_scores(results: list[dict], output_path: Path) -> None:
     fieldnames = ["template_person", "test_video", "group", "should_accept", "final_score"]
     with open(output_path, "w", newline="", encoding="utf-8") as f:
         writer = csv.writer(f)
-        writer.writerow(["template_person", "test_video", "group", "from_index", "frame_score" ])
+        writer.writerow(["template_person", "test_video", "group", "frame_index", "frame_score" ])
         for result in results:
             for frame_index, frame_score in zip(result["frame_indices"], result["frame_scores"]):
                 writer.writerow([result["template_person"], result["test_video"],result["group"], frame_index, frame_score])
