@@ -30,3 +30,44 @@ def compute_far_frr(scores_by_group: dict[str, np.ndarray], threshold: float) ->
         "far_impostor": float(np.mean(impostor >= threshold)),
         "far_deepfake": float(np.mean(deepfake >= threshold)),
     }
+
+
+def threshold_sweep(scores_by_group: dict[str, np.ndarray], step: float = 0.01) -> list[dict]:
+    """Liczy FAR/FRR dla progów od -1.0 do 1.0 co podany krok"""
+    thresholds = np.arange(-1.0, 1.0 + step / 2, step)
+    return [compute_far_frr(scores_by_group, round(float(t), 4)) for t in thresholds]
+
+
+def compute_eer(sweep: list[dict], far_key: str) -> dict:
+    """Szuka progu, przy którym FAR i FRR są najbliżej siebie"""
+
+    frr = np.array([row["frr"] for row in sweep])
+    far = np.array([row[far_key] for row in sweep])
+
+    # zwraca najmniejszą różnicę między FAR i FRR
+    # przy kilku równych wybiera pierwszy - najniższy próg
+    best = int(np.argmin(np.abs(frr - far)))
+    return {
+        "threshold": sweep[best]["threshold"],
+        # na mało próbek rzadko są dokładnie równe => EER - średnia w najbliżśzym punkcie
+        "eer": float((frr[best] + far[best]) / 2),
+    }
+
+
+def save_sweep(sweep: list[dict], output_path: Path) -> None:
+    """Zapisuje tabelę próg -> FAR/FRR"""
+    with open(output_path, "w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=sweep[0].keys())
+        writer.writeheader()
+        writer.writerows(sweep)
+
+
+if __name__ == "__main__":
+    scores_by_group = load_scores(Path("results/scores.csv"))
+    sweep = threshold_sweep(scores_by_group)
+    save_sweep(sweep, Path("results/far_frr.csv"))
+
+    print("Próg domyślny (0.35):", compute_far_frr(scores_by_group, 0.35))
+    for far_key in ["far_impostor", "far_deepfake"]:
+        eer = compute_eer(sweep, far_key)
+        print(f"EER ({far_key}): {eer['eer']:.1%} przy progu {eer['threshold']}")
