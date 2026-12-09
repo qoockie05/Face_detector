@@ -33,10 +33,13 @@ def compute_far_frr(scores_by_group: dict[str, np.ndarray], threshold: float) ->
 
 
 def threshold_sweep(scores_by_group: dict[str, np.ndarray], step: float = 0.01) -> list[dict]:
-    """Liczy FAR/FRR dla progów od -1.0 do 1.0 co podany krok"""
-    thresholds = np.arange(-1.0, 1.0 + step / 2, step)
-    return [compute_far_frr(scores_by_group, round(float(t), 4)) for t in thresholds]
-
+    """Liczy FAR/FRR dla progów z siatki co `step` ORAZ dla każdego wyniku z danych."""
+    # siatka
+    grid = np.round(np.arange(-1.0, 1.0 + step / 2, step), 4)
+    # Wszystkie wyniki ze wszystkich grup
+    all_scores = np.concatenate(list(scores_by_group.values()))
+    thresholds = np.unique(np.concatenate([grid, all_scores]))
+    return [compute_far_frr(scores_by_group, float(t)) for t in thresholds]
 
 def compute_eer(sweep: list[dict], far_key: str) -> dict:
     """Szuka progu, przy którym FAR i FRR są najbliżej siebie"""

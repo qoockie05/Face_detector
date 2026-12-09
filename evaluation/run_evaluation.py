@@ -11,7 +11,7 @@ from evaluation.pairs import build_pairs
 FAKE_SCORE_PARAMS = {
     "genuine": (0.60, 0.08),
     "impostor": (0.10, 0.08),
-    "deepfake": (0.40, 0.12),
+    "deepfake": (0.60, 0.12),
 }
 
 rng = np.random.default_rng(seed=42)
