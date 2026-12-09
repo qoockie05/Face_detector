@@ -3,6 +3,8 @@
 from __future__ import annotations
 import re 
 from pathlib import Path
+import csv
+from collections import Counter
 
 # wzorzec: imie_N.mp4 - real, imie_ai_N.np4 - AI
 
@@ -71,3 +73,30 @@ def build_pairs(data_dir: Path) -> list[dict]:
                 "should_accept": group == GENUINE,
             })
     return pairs
+
+
+def save_pairs(pairs: list[dict], output_path: Path) -> None:
+    """Zapisuje liste par do pliku CSV"""
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    with open(output_path, "w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=pairs[0].keys())
+        writer.writeheader()
+        for pair in pairs:
+            # zapis ścieżki
+            row = {key: value.as_posix() if isinstance(value, Path) else value 
+                   for key, value in pair.items()}
+            writer.writerow(row)
+
+if __name__ == "__main__":
+
+    data_dir = Path("data")
+    output_path = Path("results/pairs.csv")
+
+    pairs = build_pairs(data_dir)
+    save_pairs(pairs, output_path)
+
+    # ile par w każdej grupie
+    group_counts = Counter(pair["group"] for pair in pairs)
+    print(f"Zapisano {len(pairs)} par do {output_path}")
+    for group, count in group_counts.items():
+        print(f"  {group}: {count}")
