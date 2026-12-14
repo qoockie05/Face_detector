@@ -1,0 +1,17 @@
+cecha,osoba,auc
+fft_hf_face_mean,wszyscy,0.16666666666666669
+fft_hf_face_mean,alicja,0.0
+fft_hf_face_mean,anna,0.0
+fft_hf_face_mean,natalia,0.0
+fft_hf_face_std,wszyscy,0.1388888888888889
+fft_hf_face_std,alicja,0.0
+fft_hf_face_std,anna,0.0
+fft_hf_face_std,natalia,0.0
+fft_hf_ratio_mean,wszyscy,0.888888888888889
+fft_hf_ratio_mean,alicja,1.0
+fft_hf_ratio_mean,anna,1.0
+fft_hf_ratio_mean,natalia,1.0
+fft_hf_ratio_std,wszyscy,0.8333333333333334
+fft_hf_ratio_std,alicja,1.0
+fft_hf_ratio_std,anna,1.0
+fft_hf_ratio_std,natalia,1.0
