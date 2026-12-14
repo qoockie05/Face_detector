@@ -1,7 +1,6 @@
 import argparse
 import csv
 import importlib
-import time
 from pathlib import Path
 from tqdm import tqdm
 
@@ -25,12 +24,10 @@ def main():
     videos = sorted(Path(args.data).glob("*.mp4"))
 
     rows = []
-    for i, path in enumerate(videos, start=1):
-        rows = []
-        for path in tqdm(videos, desc=args.method, unit="film"):
-            person, kind = parse_name(path.name)
-            features = module.licz(str(path))
-            rows.append({"plik": path.name, "osoba": person, "typ": kind, **features})
+    for path in tqdm(videos, desc=args.method, unit="film"):
+        person, kind = parse_name(path.name)
+        features = module.licz(str(path))
+        rows.append({"plik": path.name, "osoba": person, "typ": kind, **features})
 
     out = Path("results") / f"features_{args.method}{args.suffix}.csv"
     out.parent.mkdir(exist_ok=True)
@@ -39,7 +36,6 @@ def main():
         writer.writeheader()
         writer.writerows(rows)
     print(f"Zapisano {out}")
-
 
 if __name__ == "__main__":
     main()
