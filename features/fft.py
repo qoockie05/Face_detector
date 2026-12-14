@@ -1,7 +1,12 @@
 import numpy as np
 from features.face_frames import iter_frames, crop_face
 
-
+# data/ - oryginały - deepfake ma 3-8x mniej detali. nie wiadomo czy przez deepfake czy kompresje
+# data/wyrownane/ - czy roznica nie wynika z innych ustawien? dane sie nie zmienily
+# data/scisniete/ - prawdziwe filmy scisnieto do ok 2 Mb/s - gorzej niz deepfake'i
+# jesli FFT miałoby mierzyć kompresje to te gorzej zapisane filmy powinny spaść do poziomu deepfake'ów ale mimo stracenia detali, wciąz maja wiecej
+# => roznica w FFT nie bierze sie z kompresji
+# deepfake faktycznie ma gładszą twarz, bo generator tworzy w niskiej rozdzielczości i rozmywa 
 
 def high_freq_ratio(gray_face, cutoff=0.5):
     """Udział wysokich częstotliwości w widmie obrazu"""

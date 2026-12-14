@@ -5,7 +5,7 @@ from pathlib import Path
 # WPISZ METODY DO POLICZENIA
 METHODS = ["fft"]
 DATASETS = [("data", ""), ("data/wyrownane", "_wyrownane"), ("data/scisniete", "_scisniete")]
-ONLY_REPORT = True  # True = nie licz cech, tylko przerysuj raport z gotowych CSV; False = licz wszystko od nowa
+ONLY_REPORT = False  # True = nie licz cech, tylko przerysuj raport z gotowych CSV; False = licz wszystko od nowa
 
 ROOT = Path(__file__).resolve().parent.parent 
 
