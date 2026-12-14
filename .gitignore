@@ -13,10 +13,23 @@ __pycache__/
 *$py.class
 .ipynb_checkpoints/
 
-# Nagrania wideo i modele (zasady etyczne projektu - nie publikować wideo!)
+# Nagrania, zdjęcia i klatki z twarzami (zasady etyczne projektu - nie publikować!)
 data/
 *.mp4
 *.avi
 *.mov
 *.mkv
+*.jpg
+*.jpeg
+
+# Wzorce twarzy (dane biometryczne) - gdziekolwiek leżą, także w results/
+*.npy
+templates/
+
+# Pobrane modele
+models/
 *.onnx
+*.task
+
+# Lokalna konfiguracja (ścieżki do filmów każdej z nas)
+config.local.yaml

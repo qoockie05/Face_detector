@@ -49,7 +49,7 @@ def plot_frame_scores(series: dict, threshold: float, output_path: Path) -> None
         ax.set_title(f"Wzorzec: {person}")
         ax.set_xlabel("numer klatki")
         ax.grid(alpha=0.3)
-        ax.legend(loc="lower right", fontsize=8)
+        ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.15), fontsize=8)
 
     axes[0][0].set_ylabel("podobieństwo do wzorca")
     fig.suptitle("Wyniki klatka po klatce: prawdziwe nagranie vs deepfake")
