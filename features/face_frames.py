@@ -15,7 +15,7 @@ def get_detector():
 # generator klatek
 
 def iter_frames(video_path):
-    """Szuka twarzy na klatkach filmu, klatki bez twarzy są pomijane"""
+    """Szuka twarzy na klatkach filmu, klatki bez twarzy nie są pomijane"""
     detector = get_detector()
     cap = cv2.VideoCapture(video_path)
     if not cap.isOpened():
