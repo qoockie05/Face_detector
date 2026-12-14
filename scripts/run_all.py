@@ -3,7 +3,7 @@ import sys
 from pathlib import Path
 
 # WPISZ METODY DO POLICZENIA
-METHODS = ["fft"]
+METHODS = ["fft","dct"]
 DATASETS = [("data", ""), ("data/wyrownane", "_wyrownane"), ("data/scisniete", "_scisniete")]
 ONLY_REPORT = True  # True = nie licz cech, tylko przerysuj raport z gotowych CSV; False = licz wszystko od nowa
 
