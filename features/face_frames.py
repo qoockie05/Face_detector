@@ -4,6 +4,7 @@ from insightface.app import FaceAnalysis
 _detector = None
 
 def get_detector():
+    """Detektor twarzy"""
     # zmienna wewnętrzna - nie do ruszenia spoza pliku
     global _detector
     if _detector is None:
@@ -14,6 +15,7 @@ def get_detector():
 # generator klatek
 
 def iter_frames(video_path):
+    """Szuka twarzy na klatkach filmu, klatki bez twarzy są pomijane"""
     detector = get_detector()
     cap = cv2.VideoCapture(video_path)
     if not cap.isOpened():
@@ -35,3 +37,23 @@ def iter_frames(video_path):
             frame_idx += 1
     finally:
         cap.release()
+
+def crop_face(frame_bgr, bbox, size=256, margin=0.0, gray=True):
+    """Wycina kwadrat z twarzą i go skaluje"""
+    if bbox is None:
+        return None
+
+    x1, y1, x2, y2 = bbox
+    cx, cy = (x1 + x2) // 2, (y1 + y2) // 2 # środek twarzy
+    side = int(max(x2 - x1, y2 - y1) * (1 + margin)) # bok kwadratu
+
+    h, w = frame_bgr.shape[:2]
+    left = max(cx - side // 2, 0)# nie wychodzimy poza klatkę
+    top = max(cy - side // 2, 0)
+    right = min(left + side, w)
+    bottom = min(top + side, h)
+
+    crop = frame_bgr[top:bottom, left:right] # najpierw wiersze potem kolumny
+    if gray:
+        crop = cv2.cvtColor(crop, cv2.COLOR_BGR2GRAY)
+    return cv2.resize(crop, (size, size), interpolation=cv2.INTER_AREA)
