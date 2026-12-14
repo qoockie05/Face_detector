@@ -1,0 +1,17 @@
+cecha,osoba,auc
+lbp_entropy_mean,wszyscy,0.0
+lbp_entropy_mean,alicja,0.0
+lbp_entropy_mean,anna,0.0
+lbp_entropy_mean,natalia,0.0
+lbp_uniform_mean,wszyscy,1.0
+lbp_uniform_mean,alicja,1.0
+lbp_uniform_mean,anna,1.0
+lbp_uniform_mean,natalia,1.0
+lbp_entropy_std,wszyscy,0.08333333333333331
+lbp_entropy_std,alicja,0.0
+lbp_entropy_std,anna,0.0
+lbp_entropy_std,natalia,0.0
+lbp_change_mean,wszyscy,0.0
+lbp_change_mean,alicja,0.0
+lbp_change_mean,anna,0.0
+lbp_change_mean,natalia,0.0
