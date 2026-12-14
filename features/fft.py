@@ -1,4 +1,7 @@
 import numpy as np
+from features.face_frames import iter_frames, crop_face
+
+
 
 def high_freq_ratio(gray_face, cutoff=0.5):
     """Udział wysokich częstotliwości w widmie obrazu"""
@@ -24,3 +27,26 @@ def background_bbox(bbox,frame_width):
     if x1 > frame_width - x2:
         shift = -shift
     return np.array([x1 + shift, y1, x2 + shift, y2])
+
+def licz(sciezka_filmu):
+    """Cechy FFT dla całego filmu (średnia i odchylenie po klatkach)"""
+    face_vals, ratio_vals = [], []
+    for idx, frame, bbox in iter_frames(sciezka_filmu):
+        if bbox is None:
+            continue
+        face = high_freq_ratio(crop_face(frame, bbox))
+        bg = high_freq_ratio(crop_face(frame, background_bbox(bbox, frame.shape[1])))
+        face_vals.append(face)
+        if bg > 0:
+            ratio_vals.append(face / bg)
+
+    if not face_vals:
+        return {"fft_hf_face_mean": None, "fft_hf_face_std": None,
+                "fft_hf_ratio_mean": None, "fft_hf_ratio_std": None}
+
+    return {
+        "fft_hf_face_mean": float(np.mean(face_vals)),
+        "fft_hf_face_std": float(np.std(face_vals)),
+        "fft_hf_ratio_mean": float(np.mean(ratio_vals)) if ratio_vals else None,
+        "fft_hf_ratio_std": float(np.std(ratio_vals)) if ratio_vals else None,
+    }

@@ -1,5 +1,7 @@
 import cv2 
 from insightface.app import FaceAnalysis
+from pathlib import Path
+from tqdm import tqdm
 
 _detector = None
 
@@ -9,7 +11,7 @@ def get_detector():
     global _detector
     if _detector is None:
         _detector = FaceAnalysis(name="buffalo_l", allowed_modules=["detection"], providers=["CPUExecutionProvider"])
-        _detector.prepare(ctx_id=-1, det_size=(640, 640))
+        _detector.prepare(ctx_id=-1, det_size=(320, 320))
     return _detector
 
 # generator klatek
@@ -21,6 +23,9 @@ def iter_frames(video_path):
     if not cap.isOpened():
         raise FileNotFoundError(f"Nie mogę otworzyć filmu: {video_path}")
 
+    total = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
+    progress = tqdm(total=total, desc=Path(video_path).name, unit="kl", leave=False)
+
     frame_idx = 0
     try:
         while True:
@@ -30,13 +35,16 @@ def iter_frames(video_path):
             faces = detector.get(frame_bgr)
             if faces:
                 best = max(faces, key=lambda f: f.det_score)
-                bbox = best.bbox.astype(int)  # [x1, y1, x2, y2]
+                bbox = best.bbox.astype(int) # [x1, y1, x2, y2]
             else:
                 bbox = None
             yield frame_idx, frame_bgr, bbox
             frame_idx += 1
+            progress.update(1)
     finally:
+        progress.close()
         cap.release()
+
 
 def crop_face(frame_bgr, bbox, size=256, margin=0.0, gray=True):
     """Wycina kwadrat z twarzą i go skaluje"""
