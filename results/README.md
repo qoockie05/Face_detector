@@ -6,7 +6,7 @@
 | --- | --- |
 | `features_<metoda>.csv` | **Wyniki właściwe.** Cechy metody dla oryginalnych filmów z `data/`, jeden wiersz = jeden film. |
 | `auc_<metoda>.csv` | AUC każdej cechy (real vs ai), łącznie i dla każdej osoby. |
-| `wykresy/<metoda>/` | Wykres kropkowy każdej cechy po osobach. |
+| `wykresy/<metoda>/` | Wykres kropkowy każdej cechy po osobach. **Nie ma ich w repo** – odtwórz u siebie: `scripts/run_all.py` z `ONLY_REPORT = True` (kilka sekund). |
 | `kontrola/` | **Testy kontrolne** – te same filmy w zmienionych wersjach. Tylko do sprawdzania metody, NIE do łączenia. |
 
 ## Do łączenia metod / drzewa decyzyjnego bierzemy TYLKO
