@@ -20,18 +20,46 @@ def feature_auc(values, kinds):
     return float(roc_auc_score(kinds[mask] == "ai", values[mask]))
 
 
+REAL_COLOR = "#257de0"  # niebieski
+AI_COLOR = "#f47230"    # pomarańczowy
+
+
 def plot_feature(df, column, out_path):
-    """Boxplot real vs ai dla jednej cechy, z każdym filmem jako kropką podpisaną imieniem."""
-    fig, ax = plt.subplots(figsize=(5, 4))
-    groups = [df[df["typ"] == k].dropna(subset=[column]) for k in ("real", "ai")]
-    ax.boxplot([g[column] for g in groups], tick_labels=["real", "ai"])
-    rng = np.random.default_rng(0)  # stały rozrzut, żeby wykres był taki sam przy każdym uruchomieniu
-    for i, group in enumerate(groups, start=1):
-        x = i + rng.uniform(-0.08, 0.08, len(group))  # lekki rozrzut, żeby kropki się nie nakładały
-        ax.scatter(x, group[column], alpha=0.7)
-        for xi, yi, person in zip(x, group[column], group["osoba"]):
-            ax.annotate(person, (xi, yi), fontsize=7, xytext=(4, 0), textcoords="offset points")
-    ax.set_title(column)
+    """Wykres kropkowy: dla każdej osoby jej filmy real (niebieskie kółka) i ai (pomarańczowe trójkąty).
+
+    Każdy film to jedna kropka. Pod imieniem jest AUC tej osoby.
+    Gdy wszystkie wartości są dodatnie, oś Y jest logarytmiczna
+    (każda kreska = 10 razy więcej), żeby małe i duże wartości były równie czytelne.
+    """
+    people = sorted(df["osoba"].unique())
+    fig, ax = plt.subplots(figsize=(1.8 * len(people) + 2, 4.5))
+
+    for i, person in enumerate(people):
+        group = df[df["osoba"] == person]
+        real = group.loc[group["typ"] == "real", column].dropna()
+        ai = group.loc[group["typ"] == "ai", column].dropna()
+        ax.scatter(np.full(len(real), i - 0.15), real, s=70, marker="o", color=REAL_COLOR,
+                   edgecolor="white", linewidth=1.5, label="real" if i == 0 else None, zorder=3)
+        ax.scatter(np.full(len(ai), i + 0.15), ai, s=80, marker="^", color=AI_COLOR,
+                   edgecolor="white", linewidth=1.5, label="ai" if i == 0 else None, zorder=3)
+
+    labels = []
+    for person in people:
+        auc = feature_auc(df.loc[df["osoba"] == person, column], df.loc[df["osoba"] == person, "typ"])
+        labels.append(f"{person}\nAUC {auc:.2f}" if auc is not None else person)
+    ax.set_xticks(range(len(people)), labels)
+    ax.set_xlim(-0.6, len(people) - 0.4)
+
+    values = df[column].dropna()
+    if len(values) and (values > 0).all():
+        ax.set_yscale("log")
+    total_auc = feature_auc(df[column], df["typ"])
+    title = column if total_auc is None else f"{column}   (AUC wszyscy: {total_auc:.2f})"
+    ax.set_title(title, fontsize=11)
+    ax.grid(axis="y", color="#e5e5e5", linewidth=0.8, zorder=0)
+    for side in ("top", "right"):
+        ax.spines[side].set_visible(False)
+    ax.legend(frameon=False, loc="best")
     fig.tight_layout()
     fig.savefig(out_path, dpi=120)
     plt.close(fig)
