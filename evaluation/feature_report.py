@@ -83,11 +83,11 @@ def main():
             rows.append({"cecha": col, "osoba": person, "auc": feature_auc(group[col], group["typ"])})
 
     report = pd.DataFrame(rows)
-    report.to_csv(Path("results") / f"auc_{name}.csv", index=False)
+    report.to_csv(csv_path.parent / f"auc_{name}.csv", index=False)  # obok pliku z cechami
     table = report.pivot(index="cecha", columns="osoba", values="auc")
     print(table[["wszyscy"] + [c for c in table.columns if c != "wszyscy"]].round(2))
 
-    out_dir = Path("results") / "wykresy" / name
+    out_dir = csv_path.parent / "wykresy" / name
     out_dir.mkdir(parents=True, exist_ok=True)
     for col in feature_cols:
         plot_feature(df, col, out_dir / f"{col}.png")

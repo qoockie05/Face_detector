@@ -29,8 +29,10 @@ def main():
         features = module.licz(str(path))
         rows.append({"plik": path.name, "osoba": person, "typ": kind, **features})
 
-    out = Path("results") / f"features_{args.method}{args.suffix}.csv"
-    out.parent.mkdir(exist_ok=True)
+    # z dopiskiem (np. _scisniete) = test kontrolny, osobny folder, NIE do łączenia metod
+    out_dir = Path("results") / "kontrola" if args.suffix else Path("results")
+    out = out_dir / f"features_{args.method}{args.suffix}.csv"
+    out.parent.mkdir(parents=True, exist_ok=True)
     with open(out, "w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
         writer.writeheader()

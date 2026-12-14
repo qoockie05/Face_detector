@@ -5,7 +5,7 @@ from pathlib import Path
 # WPISZ METODY DO POLICZENIA
 METHODS = ["fft"]
 DATASETS = [("data", ""), ("data/wyrownane", "_wyrownane"), ("data/scisniete", "_scisniete")]
-ONLY_REPORT = False  # True = nie licz cech, tylko przerysuj raport z gotowych CSV; False = licz wszystko od nowa
+ONLY_REPORT = True  # True = nie licz cech, tylko przerysuj raport z gotowych CSV; False = licz wszystko od nowa
 
 ROOT = Path(__file__).resolve().parent.parent 
 
@@ -23,7 +23,8 @@ def main():
                 print(f"Pomijam {data_dir} (brak folderu)")
                 continue
             print(f"\n=== {method} | {data_dir} ===")
-            csv_path = f"results/features_{method}{suffix}.csv"
+            csv_dir = "results/kontrola" if suffix else "results"  # testy kontrolne osobno
+            csv_path = f"{csv_dir}/features_{method}{suffix}.csv"
             if not ONLY_REPORT:
                 run("scripts.run_feature", method, "--data", data_dir, "--suffix", suffix)
             elif not (ROOT / csv_path).exists():
