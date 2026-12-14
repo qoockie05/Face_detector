@@ -20,3 +20,10 @@ data/
 *.mov
 *.mkv
 *.onnx
+
+# Wygenerowane wyniki i wzorce twarzy (dane biometryczne)
+*.npy
+models/
+*.jpg
+config.local.yaml
+templates/
