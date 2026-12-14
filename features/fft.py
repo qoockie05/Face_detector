@@ -1,3 +1,7 @@
+# metoda FFT mierzy ile energii twarzy leży w wysokich częstotliwościach
+# (drobne detale: pory, rzęsy, szum)
+# deepfake jest generowany w niskiej rozdzielczości i powiększany więc twarz wychodzi gładsza i am mniej energii
+
 import numpy as np
 from features.face_frames import iter_frames, crop_face
 

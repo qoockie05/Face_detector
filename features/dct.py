@@ -1,3 +1,6 @@
+# metoda DCT: analizuje współczynniki w blokach
+# sprawdza prawo Benforda dla pierwszych cyfr współczynników i udział zer, bo podwójna kompresja i wklejona twarz zaburzają naturalny rozkład
+
 import numpy as np
 from scipy.fft import dctn
 from features.face_frames import iter_frames, crop_face
