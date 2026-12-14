@@ -1,0 +1,13 @@
+cecha,osoba,auc
+comp_ela_face_mean,wszyscy,0.0
+comp_ela_face_mean,alicja,0.0
+comp_ela_face_mean,anna,0.0
+comp_ela_face_mean,natalia,0.0
+comp_ela_ratio_median,wszyscy,0.8611111111111112
+comp_ela_ratio_median,alicja,1.0
+comp_ela_ratio_median,anna,1.0
+comp_ela_ratio_median,natalia,1.0
+comp_block_ratio_mean,wszyscy,0.16666666666666666
+comp_block_ratio_mean,alicja,0.0
+comp_block_ratio_mean,anna,0.0
+comp_block_ratio_mean,natalia,0.5

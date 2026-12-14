@@ -2,22 +2,9 @@
 
 import cv2
 import numpy as np
-from insightface.app import FaceAnalysis
 
-_detector = None
-
-
-def get_detector():
-    """Ładuje raz sam detektor twarzy z InsightFace na CPU"""
-    global _detector
-    if _detector is None:
-        _detector = FaceAnalysis(
-            name="buffalo_l",
-            allowed_modules=["detection"],
-            providers=["CPUExecutionProvider"],
-        )
-        _detector.prepare(ctx_id=-1, det_size=(320, 320))
-    return _detector
+# wspólny detektor twarzy dla wszystkich metod (InsightFace + pamięć podręczna ramek)
+from features.face_frames import iter_frames
 
 
 def get_face_and_outer_box(bbox, img_h, img_w, margin=0.45):
@@ -102,34 +89,19 @@ def compute_blockiness_8x8(gray, box, exclude_box=None):
 
 def licz(sciezka_filmu, step=5):
     """Główna funkcja metody: zwraca słownik cech analizy kompresji dla filmu."""
-    detector = get_detector()
-    cap = cv2.VideoCapture(str(sciezka_filmu))
-    if not cap.isOpened():
-        raise FileNotFoundError(f"Nie można otworzyć filmu: {sciezka_filmu}")
-
     ela_face_list = []
     ela_ratio_list = []
     block_ratio_list = []
 
-    frame_idx = 0
-    while True:
-        ok, frame = cap.read()
-        if not ok:
-            break
-
+    for frame_idx, frame, bbox in iter_frames(sciezka_filmu):
         #analizujemy co piątą klatkę
         if frame_idx % step != 0:
-            frame_idx += 1
             continue
-        frame_idx += 1
-
-        faces = detector.get(frame)
-        if not faces:
+        if bbox is None:  # brak twarzy na klatce
             continue
 
-        best_face = max(faces, key=lambda f: f.det_score)
         img_h, img_w = frame.shape[:2]
-        face_box, outer_box = get_face_and_outer_box(best_face.bbox, img_h, img_w)
+        face_box, outer_box = get_face_and_outer_box(bbox, img_h, img_w)
         face_x1, face_y1, face_x2, face_y2 = face_box
         outer_x1, outer_y1, outer_x2, outer_y2 = outer_box
 
@@ -164,13 +136,13 @@ def licz(sciezka_filmu, step=5):
         if block_face is not None and block_ring is not None and block_ring > 1e-6:
             block_ratio_list.append(block_face / block_ring)
 
-    cap.release()
-
     return {
         "comp_ela_face_mean": float(np.mean(ela_face_list)) if ela_face_list else None,
         "comp_ela_ratio_median": float(np.median(ela_ratio_list)) if ela_ratio_list else None,
         "comp_block_ratio_mean": float(np.mean(block_ratio_list)) if block_ratio_list else None,
     }
+
+
 if __name__ == "__main__":
-    wynik = licz("data/Alicja_1.mp4")
+    wynik = licz("data/alicja_1.mp4")
     print(wynik)
